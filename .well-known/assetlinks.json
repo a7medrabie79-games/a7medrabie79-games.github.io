@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.a7medrabie79_games.twa",
+        "sha256_cert_fingerprints": ["E1:4E:87:A5:D2:B5:CF:66:9D:6B:16:3A:4E:C3:A7:CF:13:03:45:A1:4E:67:C9:50:18:0B:F6:50:E3:F1:03:F1"]
+      }
+    }]
