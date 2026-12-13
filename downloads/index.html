@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أدوات التنزيل</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADOklEQVR4nO3cu1HeQABG0R8PORn0QOQOaIAe3IkDd+IeaIAOXAdN4MiJxx4eeqxW95wCYEf67iqCq5u7+9cLRH0ZfQAYSQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANKuRx/g7G4fnxf/jJenhxVOwr/4ApAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZB2dXN3/zr6EEd2+/g8+giLvTw9jD7CYfkCvGH28cx+/q0J4B1mHdGs596TAEgTwDvNdpvOdt5RBPABs4xqlnMegQA+6OjjOvr5jkYAn3DUkR31XEcmANIE8ElHu22Pdp5ZCGCBo4zuKOeYkQAWGj2+0b9/dgJYwagRGv9yAiBNACvZ+zZ2+69DACvaa5TGvx4BrGzrcRr/ugSwga1GavzrEwBpAtjI2re1238bAtjQWqM1/u0IYGNLx2v82xLADj47YuPfngBIE8BOPnqbu/33IYAdvXfUxr8fAezsrXEb/74EMMD/Rm78+xMAaQIY5O/b3u0/hgAG+jN64x/Hv0cnzReANAGQJgDSBECaAEgTAGnXow+whm+/vo8+QtLPrz9GH2Gx6b8Axj/OGZ791AGc4QXMbvZ3MG0Asz/4M5n5XUwbAKxBAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0qYN4Ax/jHEWM7+LaQO4XOZ+8Gcx+zuYOoDLZf4XMLMzPHv/GpG06b8AsIQASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCk/QYoyHst5gzdvwAAAABJRU5ErkJggg==">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أدوات التنزيل">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; min-height: 100dvh; display: flex; align-items: flex-start; justify-content: center;
+    background: #0f172a; color: #e8eefc;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  }
+  .card { width: 100%; max-width: 520px; }
+  h1 { font-size: 24px; margin: 6px 0 4px; font-weight: 700; }
+  .sub { font-size: 14px; color: #9fb0cd; margin: 0 0 18px; line-height: 1.6; }
+  label { display: block; font-size: 13px; color: #9fb0cd; margin-bottom: 6px; }
+  input[type=url] {
+    width: 100%; padding: 14px 12px; font-size: 15px; border-radius: 12px;
+    border: 1px solid #2a3a55; background: #15233b; color: #e8eefc; direction: ltr; text-align: left;
+  }
+  input[type=url]:focus { outline: none; border-color: #3b82f6; }
+  button {
+    width: 100%; margin-top: 12px; padding: 15px 12px; font-size: 17px; font-weight: 700;
+    border: 0; border-radius: 12px; background: #2563eb; color: #fff;
+  }
+  button:active { background: #1d4ed8; }
+  button:disabled { background: #334a6e; color: #9fb0cd; }
+  .status { margin-top: 16px; font-size: 15px; line-height: 1.8; white-space: pre-line; min-height: 24px; }
+  .status.ok { color: #6ee7a8; }
+  .status.err { color: #fca5a5; }
+  .status.info { color: #cbd7ea; }
+  .name { margin-top: 10px; font-size: 13px; color: #9fb0cd; word-break: break-all; }
+  .limit {
+    margin-top: 22px; padding: 12px 14px; border-radius: 12px; background: #15233b;
+    border: 1px solid #24344e; font-size: 13px; color: #9fb0cd; line-height: 1.8;
+  }
+  .hint { margin-top: 14px; font-size: 12px; color: #7d8ca8; line-height: 1.8; }
+  code { font-size: 12px; color: #cbd7ea; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>أدوات التنزيل</h1>
+  <p class="sub">الصق رابط ملف مباشر بيبدأ بـ https، والملف هينزل في مجلد التنزيلات على الموبايل.</p>
+
+  <label for="url">رابط الملف</label>
+  <input id="url" type="url" inputmode="url" dir="ltr" placeholder="https://..." autocomplete="off" autocapitalize="off" spellcheck="false">
+
+  <button id="go" type="button">نزّل الملف</button>
+
+  <div id="status" class="status info" role="status" aria-live="polite">جاهز.</div>
+  <div id="name" class="name"></div>
+
+  <div class="limit">
+    الصفحة بتنزّل الملفات المباشرة بس. روابط يوتيوب وتيك توك وفيس بوك صفحات مش ملفات مباشرة، ومش هتنزل من هنا.
+  </div>
+  <p class="hint">ملفات زي zip و apk بتنزل على طول في مجلد <b>Download</b> (تطبيق الملفات ← التنزيلات). لو الملف فتح في المتصفح بدل ما ينزل (زي الفيديو أو الصوت أو PDF)، دوس على ⋮ واختار «تنزيل».</p>
+</main>
+
+<script>
+(function () {
+  var ICON_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAADOklEQVR4nO3cu1HeQABG0R8PORn0QOQOaIAe3IkDd+IeaIAOXAdN4MiJxx4eeqxW95wCYEf67iqCq5u7+9cLRH0ZfQAYSQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANKuRx/g7G4fnxf/jJenhxVOwr/4ApAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZB2dXN3/zr6EEd2+/g8+giLvTw9jD7CYfkCvGH28cx+/q0J4B1mHdGs596TAEgTwDvNdpvOdt5RBPABs4xqlnMegQA+6OjjOvr5jkYAn3DUkR31XEcmANIE8ElHu22Pdp5ZCGCBo4zuKOeYkQAWGj2+0b9/dgJYwagRGv9yAiBNACvZ+zZ2+69DACvaa5TGvx4BrGzrcRr/ugSwga1GavzrEwBpAtjI2re1238bAtjQWqM1/u0IYGNLx2v82xLADj47YuPfngBIE8BOPnqbu/33IYAdvXfUxr8fAezsrXEb/74EMMD/Rm78+xMAaQIY5O/b3u0/hgAG+jN64x/Hv0cnzReANAGQJgDSBECaAEgTAGnXow+whm+/vo8+QtLPrz9GH2Gx6b8Axj/OGZ791AGc4QXMbvZ3MG0Asz/4M5n5XUwbAKxBAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0qYN4Ax/jHEWM7+LaQO4XOZ+8Gcx+zuYOoDLZf4XMLMzPHv/GpG06b8AsIQASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCkCYA0AZAmANIEQJoASBMAaQIgTQCk/QYoyHst5gzdvwAAAABJRU5ErkJggg==";
+  var input = document.getElementById('url');
+  var go = document.getElementById('go');
+  var statusEl = document.getElementById('status');
+  var nameEl = document.getElementById('name');
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status ' + (kind || 'info');
+  }
+
+  function fileNameFrom(u) {
+    try {
+      var path = u.pathname;
+      var parts = path.split('/').filter(Boolean);
+      var last = parts.length ? parts[parts.length - 1] : '';
+      last = decodeURIComponent(last);
+      return last || '';
+    } catch (e) { return ''; }
+  }
+
+  var blocked = ['youtube.com', 'youtu.be', 'm.youtube.com', 'tiktok.com', 'instagram.com', 'facebook.com', 'fb.watch', 'twitter.com', 'x.com', 'vimeo.com'];
+
+  go.addEventListener('click', function () {
+    var raw = (input.value || '').trim();
+    nameEl.textContent = '';
+
+    if (!raw) {
+      setStatus('الصق رابط الملف الأول.', 'err');
+      return;
+    }
+
+    var u;
+    try { u = new URL(raw); } catch (e) {
+      setStatus('الرابط مش صحيح. اتأكد إنه كامل وبيبدأ بـ https.', 'err');
+      return;
+    }
+
+    if (u.protocol !== 'https:') {
+      setStatus('الرابط لازم يبدأ بـ https.\nمثال:\nhttps://archive.org/download/...', 'err');
+      return;
+    }
+
+    var host = u.hostname.replace(/^www\./, '');
+    for (var i = 0; i < blocked.length; i++) {
+      if (host === blocked[i] || host.endsWith('.' + blocked[i])) {
+        setStatus('ده رابط صفحة مش ملف مباشر، ومش هينزل من هنا.\nهات رابط الملف نفسه اللي بيبدأ بـ https وبيخلص باسم ملف (mp4، mp3، pdf...).', 'err');
+        return;
+      }
+    }
+
+    var name = fileNameFrom(u);
+    if (!name || name.indexOf('.') === -1) {
+      setStatus('الرابط ده مش باين إنه ملف مباشر (مفيش اسم ملف في آخره).\nلو الملف نزل، هتلاقيه في مجلد Download.', 'err');
+      return;
+    }
+
+    nameEl.textContent = 'الملف: ' + name;
+
+    // The browser's own download path: a real anchor click on the file URL.
+    // A page cannot fetch a cross-origin file itself (CORS), so we never try.
+    var a = document.createElement('a');
+    a.href = u.href;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    var mediaExt = /\.(mp4|mp3|m4a|m4v|mov|webm|ogg|wav|aac|flac|mkv)$/i.test(name);
+    if (mediaExt) {
+      setStatus('الملف ده نوعه بيتشغل في المتصفح.\nلو فتح واشتغل، دوس على ⋮ واختار «تنزيل» عشان ينزل في مجلد Download.', 'info');
+    } else {
+      setStatus('بدأ التنزيل.\nهتلاقي الملف في مجلد Download في الموبايل.', 'ok');
+    }
+    go.disabled = true;
+    setTimeout(function () { go.disabled = false; }, 4000);
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); go.click(); }
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
