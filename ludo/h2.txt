@@ -147,7 +147,7 @@ function updateTurnUI(){
   const p=PLAYERS[cur];
   document.getElementById('turnDot').style.background=COLORS[p.id];
   document.getElementById('turnTxt').textContent=getName(cur);
-  document.getElementById('ptsTop').textContent=lifetime.points.toLocaleString('ar-EG');
+  document.getElementById('ptsTop').textContent=lifetime.points.toLocaleString('en-US');
 }
 function nextTurn(){
   sixStreak=0; diceVal=null; phase='roll';
@@ -352,7 +352,7 @@ function showOverUI(winner){
   document.getElementById('overTitle').textContent = isWin ? (MODE==='local'?'مبروك! 🎉':'كسبت! 🎉') : getName(winner)+' كسب الجيم';
   document.getElementById('overStars').textContent = isWin ? '⭐⭐⭐' : '⭐';
   const shown = gamePoints(myMainSeat());
-  document.getElementById('overPts').textContent = shown.toLocaleString('ar-EG');
+  document.getElementById('overPts').textContent = shown.toLocaleString('en-US');
   const box=document.getElementById('overChl'); box.innerHTML='';
   CHALLENGES.forEach(c=>{
     if(chg(myMainSeat())[c.id]){
@@ -403,8 +403,8 @@ function renderSheets(){
   const rows=[
     ['🎮','جيم لعبتها', lifetime.games],
     ['👑','جيم كسبتها', lifetime.wins],
-    ['🪙','مجموع النقاط', lifetime.points.toLocaleString('ar-EG')],
-    ['🥇','أحسن نتيجة في جيم', lifetime.best.toLocaleString('ar-EG')],
+    ['🪙','مجموع النقاط', lifetime.points.toLocaleString('en-US')],
+    ['🥇','أحسن نتيجة في جيم', lifetime.best.toLocaleString('en-US')],
   ];
   rows.forEach(r=>{
     const d=document.createElement('div'); d.className='lb-row';
@@ -625,7 +625,7 @@ function showLobby(){
   document.getElementById('roomLinkInp').value=roomLink();
   document.getElementById('shareRow').style.display='flex';
   document.getElementById('btnStartRoom').style.display='';
-  document.getElementById('lobbyNote').textContent='عدد اللاعبين: '+AR_NUM[roomSize-1]+' — البوت هيملى الكراسي الفاضية';
+  document.getElementById('lobbyNote').textContent='عدد اللاعبين: '+AR_COUNT[roomSize-1]+' — والبوت هيملى الكراسي الفاضية';
   closeAllSheets();
   updateLobbyUI();
   document.getElementById('shLobby').classList.add('open');
@@ -637,7 +637,7 @@ function showLobbyGuest(){
   document.getElementById('roomLinkInp').value=roomLink();
   document.getElementById('shareRow').style.display='none';
   document.getElementById('btnStartRoom').style.display='none';
-  document.getElementById('lobbyNote').textContent='أنت اللاعب '+AR_NUM[mySeatOnline]+' 🎲';
+  document.getElementById('lobbyNote').textContent='أنت اللاعب '+AR_NUM[mySeatOnline];
   closeAllSheets();
   document.getElementById('shLobby').classList.add('open');
 }
