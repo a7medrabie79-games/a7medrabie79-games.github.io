@@ -625,7 +625,7 @@ function showLobby(){
   document.getElementById('roomLinkInp').value=roomLink();
   document.getElementById('shareRow').style.display='flex';
   document.getElementById('btnStartRoom').style.display='';
-  document.getElementById('lobbyNote').textContent='عدد اللاعبين: '+AR_COUNT[roomSize-1]+' — والبوت هيملى الكراسي الفاضية';
+  document.getElementById('lobbyNote').textContent='عدد اللاعبين: '+AR_COUNT[roomSize-2]+' — والبوت هيملى الكراسي الفاضية';
   closeAllSheets();
   updateLobbyUI();
   document.getElementById('shLobby').classList.add('open');
