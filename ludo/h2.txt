@@ -605,7 +605,7 @@ function hostRoom(size){
       try{ peer=new Peer('ludo-masr-'+roomCode); }catch(e){ showMenuError('حصلت مشكلة في الاتصال — جرب تاني'); return; }
       peer.on('open',()=>{
         MODE='host'; seatKind=['human','bot','bot','bot']; localSeats=[0];
-        netNames=['المضيف (أنت)','لاعب ٢','لاعب ٣','لاعب ٤'];
+        netNames=['المضيف','التاني','التالت','الرابع'];
         gameStarted=false;
         showLobby();
       });
