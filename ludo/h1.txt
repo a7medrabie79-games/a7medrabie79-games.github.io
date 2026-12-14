@@ -35,7 +35,7 @@ let MODE='solo';            // solo | local | host | client
 let localSeats=[0];         // seats controlled on this device
 let seatKind=['human','bot','bot','bot'];
 let mySeatOnline=-1;        // this device's seat when MODE==='client'
-let netNames=['المضيف (أنت)','التاني','التالت','الرابع'];
+let netNames=['المضيف','التاني','التالت','الرابع'];
 let winnerSeat=-1;
 const AR_NUM=['الأول','التاني','التالت','الرابع'];
 const AR_COUNT=['اتنين','تلاتة','أربعة'];
@@ -45,7 +45,8 @@ function chg(x){ return chGames[x]; }
 function myMainSeat(){ return MODE==='client'? mySeatOnline : (localSeats[0]||0); }
 function getName(x){
   if(MODE==='client' && x===mySeatOnline) return 'أنت';
-  if(MODE==='host'||MODE==='client') return isHumanSeat(x) ? (netNames[x]||AR_NUM[x]) : PLAYERS[x].name;
+  if(MODE==='host') return x===0 ? 'أنت (المضيف)' : (isHumanSeat(x) ? (netNames[x]||AR_NUM[x]) : PLAYERS[x].name);
+  if(MODE==='client') return isHumanSeat(x) ? (netNames[x]||AR_NUM[x]) : PLAYERS[x].name;
   if(MODE==='local') return isHumanSeat(x) ? AR_NUM[x] : PLAYERS[x].name;
   return PLAYERS[x].name;
 }
